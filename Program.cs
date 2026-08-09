@@ -12,21 +12,74 @@ class Program
     //     Console.WriteLine($"Age: {age}");
     // }
 
+    // static void Main()
+    // {
+    //     Console.Write("Please enter your name: ");
+    //     string name = Console.ReadLine();
+
+    //     Console.Write("Please enter your age: ");
+    //     string ageInput = Console.ReadLine();
+
+    //     if (int.TryParse(ageInput, out int age))
+    //     {
+    //         Console.WriteLine($"Hello, {name}. You are {age} years old.");
+    //     }
+    //     else
+    //     {
+    //         Console.WriteLine("Invalid age! Please enter a valid number.");
+    //     }
+    // }
+
     static void Main()
     {
-        Console.Write("Please enter your name: ");
-        string name = Console.ReadLine();
+        Random random = new Random();
+        int secretNumber = random.Next(1, 11);
+        bool isGuessed = false;
+        int maxAttempts = 5;
 
-        Console.Write("Please enter your age: ");
-        string ageInput = Console.ReadLine();
+        int attempt = 1;
 
-        if (int.TryParse(ageInput, out int age))
+        while (!isGuessed && attempt <= maxAttempts)
         {
-            Console.WriteLine($"Hello, {name}. You are {age} years old.");
-        }
-        else
-        {
-            Console.WriteLine("Invalid age! Please enter a valid number.");
+            Console.Write($"Attempt {attempt}/{maxAttempts} - Enter your guess: ");
+            string input = Console.ReadLine() ?? "";
+
+            if (!int.TryParse(input, out int guess))
+            {
+                Console.WriteLine("Please enter a valid number!");
+                continue;
+            }
+
+            if (guess < 1 || guess > 10)
+            {
+                Console.WriteLine("Please enter a number between 1 and 10!");
+                continue;
+            }
+
+            if (guess == secretNumber)
+            {
+                Console.WriteLine($"\nCongratulations! You guessed the number {secretNumber} correctly!");
+                Console.WriteLine($"You found it in {attempt} attempts!");
+                isGuessed = true;
+            }
+            else
+            {
+                Console.WriteLine($"Wrong guess! The number {guess} is incorrect.");
+
+                if (guess < secretNumber)
+                    Console.WriteLine("Hint: The number is higher than your guess.");
+                else
+                    Console.WriteLine("Hint: The number is lower than your guess.");
+
+                attempt++;
+
+                if (attempt > maxAttempts)
+                {
+                    Console.WriteLine($"\nYou've used all {maxAttempts} attempts!");
+                    Console.WriteLine($"The correct number was: {secretNumber}");
+                }
+            }
         }
     }
+
 }
