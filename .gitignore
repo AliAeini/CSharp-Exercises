@@ -1,0 +1,18 @@
+# .NET build output
+bin/
+obj/
+*.user
+*.suo
+*.userosscache
+*.vs/
+/bin
+*.vscode/
+
+# Visual Studio
+.vs/
+*.swp
+*.swo
+
+# OS generated files
+.DS_Store
+Thumbs.db
