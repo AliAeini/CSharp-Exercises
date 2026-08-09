@@ -82,31 +82,66 @@ class Program
     //     }
     // }
 
+    // static void Main()
+    // {
+    //     string secretWord = "CSharp";
+    //     string guess = "";
+    //     int attempts = 0;
+
+    //     Console.WriteLine("=== Guess the Secret Word Game ===");
+    //     Console.WriteLine("Try to guess the secret word!");
+    //     Console.WriteLine("Hint: It's a programming language.\n");
+
+    //     while (guess != secretWord)
+    //     {
+    //         Console.Write("Enter your guess: ");
+    //         guess = Console.ReadLine() ?? "";
+    //         attempts++;
+
+    //         if (guess == secretWord)
+    //         {
+    //             Console.WriteLine($"\nCongratulations! You guessed the word correctly!");
+    //         }
+    //         else
+    //         {
+    //             Console.WriteLine($"Wrong guess! '{guess}' is not the secret word. Please try again.");
+    //         }
+    //     }
+    // }
+
     static void Main()
     {
-        string secretWord = "CSharp";
-        string guess = "";
-        int attempts = 0;
+        int n = 0;
+        bool isValid = false;
 
-        Console.WriteLine("=== Guess the Secret Word Game ===");
-        Console.WriteLine("Try to guess the secret word!");
-        Console.WriteLine("Hint: It's a programming language.\n");
-
-        while (guess != secretWord)
+        while (!isValid)
         {
-            Console.Write("Enter your guess: ");
-            guess = Console.ReadLine() ?? "";
-            attempts++;
+            Console.Write("Please enter a positive integer: ");
+            string input = Console.ReadLine() ?? "";
 
-            if (guess == secretWord)
+            if (int.TryParse(input, out n) && n >= 1)
             {
-                Console.WriteLine($"\nCongratulations! You guessed the word correctly!");
+                isValid = true;
             }
             else
             {
-                Console.WriteLine($"Wrong guess! '{guess}' is not the secret word. Please try again.");
+                Console.WriteLine("Invalid input number! Please enter a positive integer grather 0.\n");
             }
         }
+
+        int sum = 0;
+        List<int> oddNumbersList = new List<int>();
+
+        for (int i = 1; i <= n; i++)
+        {
+            if (i % 2 != 0)
+            {
+                sum += i;
+                oddNumbersList.Add(i);
+            }
+        }
+
+        Console.WriteLine($"\nSum of odd numbers from 1 to {n}: {sum}");
     }
 
 }
