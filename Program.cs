@@ -30,54 +30,81 @@ class Program
     //     }
     // }
 
+    // static void Main()
+    // {
+    //     Random random = new Random();
+    //     int secretNumber = random.Next(1, 11);
+    //     bool isGuessed = false;
+    //     int maxAttempts = 5;
+
+    //     int attempt = 1;
+
+    //     while (!isGuessed && attempt <= maxAttempts)
+    //     {
+    //         Console.Write($"Attempt {attempt}/{maxAttempts} - Enter your guess: ");
+    //         string input = Console.ReadLine() ?? "";
+
+    //         if (!int.TryParse(input, out int guess))
+    //         {
+    //             Console.WriteLine("Please enter a valid number!");
+    //             continue;
+    //         }
+
+    //         if (guess < 1 || guess > 10)
+    //         {
+    //             Console.WriteLine("Please enter a number between 1 and 10!");
+    //             continue;
+    //         }
+
+    //         if (guess == secretNumber)
+    //         {
+    //             Console.WriteLine($"\nCongratulations! You guessed the number {secretNumber} correctly!");
+    //             Console.WriteLine($"You found it in {attempt} attempts!");
+    //             isGuessed = true;
+    //         }
+    //         else
+    //         {
+    //             Console.WriteLine($"Wrong guess! The number {guess} is incorrect.");
+
+    //             if (guess < secretNumber)
+    //                 Console.WriteLine("Hint: The number is higher than your guess.");
+    //             else
+    //                 Console.WriteLine("Hint: The number is lower than your guess.");
+
+    //             attempt++;
+
+    //             if (attempt > maxAttempts)
+    //             {
+    //                 Console.WriteLine($"\nYou've used all {maxAttempts} attempts!");
+    //                 Console.WriteLine($"The correct number was: {secretNumber}");
+    //             }
+    //         }
+    //     }
+    // }
+
     static void Main()
     {
-        Random random = new Random();
-        int secretNumber = random.Next(1, 11);
-        bool isGuessed = false;
-        int maxAttempts = 5;
+        string secretWord = "CSharp";
+        string guess = "";
+        int attempts = 0;
 
-        int attempt = 1;
+        Console.WriteLine("=== Guess the Secret Word Game ===");
+        Console.WriteLine("Try to guess the secret word!");
+        Console.WriteLine("Hint: It's a programming language.\n");
 
-        while (!isGuessed && attempt <= maxAttempts)
+        while (guess != secretWord)
         {
-            Console.Write($"Attempt {attempt}/{maxAttempts} - Enter your guess: ");
-            string input = Console.ReadLine() ?? "";
+            Console.Write("Enter your guess: ");
+            guess = Console.ReadLine() ?? "";
+            attempts++;
 
-            if (!int.TryParse(input, out int guess))
+            if (guess == secretWord)
             {
-                Console.WriteLine("Please enter a valid number!");
-                continue;
-            }
-
-            if (guess < 1 || guess > 10)
-            {
-                Console.WriteLine("Please enter a number between 1 and 10!");
-                continue;
-            }
-
-            if (guess == secretNumber)
-            {
-                Console.WriteLine($"\nCongratulations! You guessed the number {secretNumber} correctly!");
-                Console.WriteLine($"You found it in {attempt} attempts!");
-                isGuessed = true;
+                Console.WriteLine($"\nCongratulations! You guessed the word correctly!");
             }
             else
             {
-                Console.WriteLine($"Wrong guess! The number {guess} is incorrect.");
-
-                if (guess < secretNumber)
-                    Console.WriteLine("Hint: The number is higher than your guess.");
-                else
-                    Console.WriteLine("Hint: The number is lower than your guess.");
-
-                attempt++;
-
-                if (attempt > maxAttempts)
-                {
-                    Console.WriteLine($"\nYou've used all {maxAttempts} attempts!");
-                    Console.WriteLine($"The correct number was: {secretNumber}");
-                }
+                Console.WriteLine($"Wrong guess! '{guess}' is not the secret word. Please try again.");
             }
         }
     }
